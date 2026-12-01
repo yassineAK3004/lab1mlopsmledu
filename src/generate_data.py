@@ -98,7 +98,7 @@ def generate_churn_dataset(n: int, seed: int = 42) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
 
 
-    # Variables explicatives numériques
+    # Génération des variables explicatives numériques
     tenure_months = rng.integers(low=1, high=60, size=n)
     num_complaints = rng.poisson(lam=1.2, size=n)
     avg_session_minutes = rng.normal(loc=35, scale=12, size=n)
