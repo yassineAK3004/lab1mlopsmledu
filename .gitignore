@@ -3,6 +3,3 @@ venv_mlops/
 __pycache__/
 *.pyc
 .env
-logs/
-models/
-data/
