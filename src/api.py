@@ -31,8 +31,7 @@ from typing import Any, Optional
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
-
+from pydantic import BaseModel, Field, field_validator
 
 # ---------------------------------------------------------------------------
 # Constantes de chemin
@@ -84,7 +83,14 @@ class PredictRequest(BaseModel):
     avg_session_minutes: float = Field(..., ge=0.0, le=500.0)
     plan_type: str
     region: str
-    request_id: Optional[str] = None
+    request_id: Optional[str] = Field(default=None, min_length=1)
+
+    @field_validator("request_id")
+    @classmethod
+    def validate_request_id(cls, value):
+        if value is not None and not value.strip():
+            raise ValueError("request_id ne peut pas être vide")
+        return value.strip() if value else value
 
 
 
